@@ -1,0 +1,1 @@
+To get started, I am working with Micron's MT29F32G08CBACAWP:C and MT29F32G08CBADAWP:D.  These are 32Gbit MLC nand flash chips with 8 bit asynchronous interfaces.  I chose them because they were relatively cheep and available in small quantities at the time.  Interfacing with the asynchronous interface should also be easier than a synchronous interface. 
