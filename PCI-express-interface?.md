@@ -1,0 +1,1 @@
+Eventually I would like interface the FPGA with a host computer over a PCI express interface.  [Xillybus](http://xillybus.com) seems like the best option for this.
