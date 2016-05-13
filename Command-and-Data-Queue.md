@@ -1,6 +1,8 @@
-These modules are not designed just yet but here are some assumptions I have made based on the requirements of the [Flash Interface](https://github.com/alan4186/ssd_design/wiki/Flash-Interface) module.
+These queues will sit between a CPU module and the [Flash Interface](https://github.com/alan4186/ssd_design/wiki/Flash-Interface) module.  The queues will feed the Flash Interface with state commands as well as data for the DQ bus.  The data may not pass through the Flash Interface module but control signal for the queue will.
 
 ## Initial Requirements - Could Change
+These modules are not designed just yet but here are some assumptions I have made based on the requirements of the [Flash Interface](https://github.com/alan4186/ssd_design/wiki/Flash-Interface) module.
+
 - separate queues for flash modes and for data input
 - mode queue will be a fifo
 - data queue will be a fifo, if the fifo is not empty a read request will be made ASAP so that the byte is available in the first state of a data/address/command input.  
