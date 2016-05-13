@@ -7,3 +7,5 @@ These modules are not designed just yet but here are some assumptions I have mad
 - mode queue will be a fifo
 - data queue will be a fifo, if the fifo is not empty a read request will be made ASAP so that the byte is available in the first state of a data/address/command input.  
 - Logic is needed to make the first read request independent of the current flash mode so if the data queue is empty when more data is added that data becomes available.
+- It will be the CPU's responsibility to make sure the proper data byte is being output of the queue. It may take an extra cycle to output the right byte if the queue was previously empty.
+- The data queue will have underflow checking circuitry.  Underflow protection is needed because a read request after reading each, even the last byte.
