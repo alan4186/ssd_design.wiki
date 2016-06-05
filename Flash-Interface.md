@@ -16,7 +16,7 @@ Most of this module consists of a Finite State Machine.  A state exists for each
 - Command Input
 - Address Input
 - Data Input
-- Data Output
+- Data Output/Data Output End 
 - Write Protect
 
 Some modes have more than one state e.g. COMMAND_INPUT_0 and COMMAND_INPUT_1.  For most of the stats this is because data is latched on the rising or falling edge of a control signal.  For a command input, the 0 state sets the WE# signal low and the 1 state sets WE# high.
