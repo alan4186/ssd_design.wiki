@@ -24,10 +24,14 @@ Some modes have more than one state e.g. COMMAND_INPUT_0 and COMMAND_INPUT_1.  F
 ### Repeat Counter Logic Description
 Mode commands will be input with a number of time to be repeated.  
 
-Signals:
+Signals (incomplete):
 - mode_done: this signal is set HIGH during the last state of each mode command.  It is used to keep track of the number of repeats and request a new mode command when the repeat counter is 0.
 - repeat_counter:  this signal is input from the CPU with mode commands.  It is latched into `c` the cycle after the `ack_read_mode` signal is HIGH.
 - c: this signal stores the number of repeats remaining before a new mode command should be requested
 - new_command: this signal stores the buffered `ack_mode_read` signal.  It indicates that the command and repeat counter data is different this clock cycle than last clock cycle.
 
 Each time a mode command finishes, the `mode_done` signal is set HIGH and counter variable `c` is decreased by one.  If `c` is equal to 0 then the `mode_done` signal is allowed to set the `ack_mode_read` signal to load the next mode command.  The `ack_mode_read` signal is buffered for one clock cycle with the `new_command` signal.  The `new_command` signal indicates that the current mode command's repeat counter can be latched into `c`.
+
+### Notes
+A data output sequence should be ended with the `data_output_end_0` mode. This means that a series of `data_output_0` modes should be followed by a `data_output_end_0` mode.
+
