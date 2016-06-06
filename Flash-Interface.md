@@ -5,7 +5,7 @@ To get started, I am working with Micron's MT29F32G08CBACAWP:C and MT29F32G08CBA
 - set the appropriate controls signals on the flash depending on the current mode of the flash.
 - set appropriate signals so the CPU module will know when to latch input or output data
 
-### This module dose not:
+### This module does not:
 - generate commands such as 'read status' or 'program page'
 - this module will probably not be responsible for latching the DQ bus.  This will be done by a CPU module of some sort to eliminate latency.
  
